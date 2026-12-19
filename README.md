@@ -7,7 +7,7 @@ An endless strip of projects that bends with your speed: **waist in** when you p
 - Drag, wheel, arrow keys, inertia and a slow autoplay.
 - The curve follows the speed through a soft spring.
 - ASCII overlay drawn from the image itself; works on videos too.
-- Hover a name in the list and its card scrolls to the centre.
+- Hover a name in the list and its card scrolls to the centre (3 names per column, up to 15).
 - Detail view with a 760 ms flight; Back or Esc flies it home.
 - Layouts for desktop, tablet portrait and phones. Text never below 16 px.
 

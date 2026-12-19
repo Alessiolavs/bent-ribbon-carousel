@@ -17,7 +17,8 @@
   const N = ITEMS.length;
   if (!N) return;
   const NAMES = [];
-  ITEMS.forEach((it, i) => { if (i % 6 === 0) NAMES.push([]); NAMES[NAMES.length - 1].push(it.title || 'Project ' + (i + 1)); });
+  // list: 3 names per column, at most 5 columns (the first 15 projects)
+  ITEMS.slice(0, 15).forEach((it, i) => { if (i % 3 === 0) NAMES.push([]); NAMES[NAMES.length - 1].push(it.title || 'Project ' + (i + 1)); });
   const page = document.querySelector('.page'), ribbon = document.getElementById('ribbon');
   const mobile = matchMedia('(max-width:700px) and (orientation:portrait)');
   const tablet = matchMedia('(min-width:701px) and (max-width:1100px) and (orientation:portrait)');
