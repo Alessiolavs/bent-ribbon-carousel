@@ -1,0 +1,78 @@
+/*!
+ * Bent ribbon carousel — by Alessio Lavigna (https://alessiolavigna.com) — MIT License
+ * Please credit the creator in your legal pages with a link to https://alessiolavigna.com
+ */
+@font-face{font-family:"Heros";src:url(fonts/heros-regular.woff) format("woff");font-weight:100 599;font-display:swap}
+@font-face{font-family:"Heros";src:url(fonts/heros-bold.woff) format("woff");font-weight:600 900;font-display:swap}
+:root{--accent:#111111}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#f4f4f4}
+body{font:400 16px/normal "Heros",Arial,sans-serif;letter-spacing:-.05em;color:#7d7d7d}
+
+/* Figma board 1512 × 982: sizes in cqw (1 cqw = 15.12 px at 1512) */
+.page{position:fixed;inset:0;container-type:size;overflow:hidden}
+.bg-name{position:absolute;left:-2.513cqw;top:-6.734cqw;margin:0;font-weight:700;font-size:31.575cqw;line-height:1.15;letter-spacing:-.18em;color:#000;opacity:.04;white-space:nowrap;pointer-events:none;user-select:none}
+.brand{position:absolute;left:max(16px,1.587cqw);top:max(16px,1.653cqw);margin:0;font-size:max(16px,1.058cqw)}
+/* text never below 16 px: under 1512 px the columns keep their Figma size and the block moves left */
+.info{position:absolute;left:min(58.33%,calc(100% - max(606px,40.08cqw) - 24px));top:max(14px,1.455cqw);width:max(606px,40.08cqw);display:flex;flex-direction:column;gap:max(51px,3.373cqw);font-size:max(16px,1.058cqw)}
+.list{position:relative;display:flex;line-height:1.4;gap:max(8px,.529cqw);margin:0;padding:0;list-style:none}
+.list ul{width:max(115px,7.606cqw);margin:0;padding:0;list-style:none}
+.list li{position:relative;cursor:default;opacity:.35;transition:color .2s,opacity .2s}
+.list li.on{color:var(--accent);opacity:1}
+.list .dot{position:absolute;left:max(-10px,-.661cqw);top:.58em;width:max(6px,.397cqw);height:max(6px,.397cqw);border-radius:2px;background:var(--accent);pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.22,.75,.2,1),opacity .2s}
+@media (prefers-reduced-motion:reduce){.list .dot{transition:opacity .2s}}
+.bio{width:max(307px,20.3cqw);display:flex;flex-direction:column;gap:max(6px,.397cqw)}
+.bio p{margin:0}
+.bio a{color:var(--accent);text-decoration:none}
+
+/* strip: the canvas is taller than the strip to leave room for the outward curve */
+.ribbon{position:absolute;left:0;right:0;touch-action:pan-y;cursor:grab;outline:none}
+.ribbon.drag{cursor:grabbing}
+.ribbon canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* cursor: 10 px square; over a card it becomes the "View project" label */
+.cursor{position:fixed;left:0;top:0;z-index:4;width:10px;height:10px;border-radius:3px;background:#000;pointer-events:none;opacity:0;transition:opacity 150ms linear;will-change:transform,width,height}
+.cursor.on{opacity:1}
+.cursor-fill{position:absolute;inset:0;border-radius:inherit;background:#fff;transform:scale(0)}
+.cursor-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;line-height:1;letter-spacing:-.01em;color:#111;opacity:0}
+@media (hover:hover) and (pointer:fine){.page,.ribbon,.ribbon.drag{cursor:none}}
+
+/* tablet portrait: text top left, bigger strip in the lower half */
+@media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
+ .info{left:24px;right:24px;top:72px;width:auto;gap:40px;font-size:16px}
+ .bio{width:min(420px,100%)}
+}
+
+/* project detail */
+.page>.brand,.page>.info,.ribbon{transition:opacity .35s linear}
+body.detail-open .page>.brand,body.detail-open .page>.info,body.detail-open .ribbon{opacity:0;pointer-events:none}
+.dimg{position:fixed;z-index:2;overflow:hidden;background:#dadada;display:none}
+.dimg :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.dimg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.dtext{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s linear}
+body.detail-shown .dtext{opacity:1}
+body.detail-shown .dtext>*{pointer-events:auto}
+.back{position:absolute;left:max(24px,1.587cqw);top:max(14px,1.19cqw);display:flex;align-items:center;gap:6px;padding:8px 0;border:0;background:none;font:inherit;font-size:max(16px,1.058cqw);letter-spacing:-.05em;color:#7d7d7d;cursor:pointer}
+.back svg{width:76px;height:12px;flex:none;transition:transform .3s cubic-bezier(.45,0,.2,1)}
+.back:hover{color:#111}.back:hover svg{transform:translateX(-6px)}
+.ddesc{position:absolute;left:24px;bottom:max(24px,calc(100% - 83.33% - 27.67px - 7.5em));width:max(307px,20.3cqw);display:flex;flex-direction:column;gap:6px;font-size:max(16px,1.058cqw)}
+.ddesc p{margin:0}
+.ddesc h2{margin:0 0 10px;font:inherit;color:#111}
+.ddesc a{color:var(--accent);text-decoration:none}
+@media (max-width:1100px) and (orientation:portrait){
+ .ddesc{left:16px;right:16px;bottom:24px;width:auto}
+ .back{left:16px}
+ body.detail-shown .back{color:#fff}
+}
+
+/* phones */
+@media (max-width:700px) and (orientation:portrait){
+ .bg-name{font-size:42vw;top:-8vw}
+ .brand{left:16px;top:16px;font-size:16px}
+ .info{left:16px;right:16px;top:52px;width:auto;gap:24px;font-size:16px}
+ .list{gap:16px}
+ .list ul{width:calc(50% - 8px)}
+ .list ul:nth-child(n+3){display:none}
+ .list .dot{left:-10px;width:6px;height:6px}
+ .bio{width:auto}
+}

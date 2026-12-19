@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bent ribbon carousel — demo</title>
+<link rel="stylesheet" href="../src/bent-ribbon.css">
+
+</head>
+<body>
+<main class="page">
+  <p class="bg-name" aria-hidden="true">NAME</p>
+  <p class="brand">Your Name ©2027</p>
+  <div class="info">
+    <div class="list" id="list"></div>
+    <div class="bio">
+      <p>I'm [Name], a graphic designer based in [city]. I work across visual identity, editorial and web, with a particular focus on typography and moving image. I start from the content, look for a clear rule, then try to break it in the right place.</p>
+      <p><a href="mailto:designersemail@gmail.com">Designersemail@gmail.com</a></p>
+    </div>
+  </div>
+  <div class="ribbon" id="ribbon" tabindex="0" aria-label="Projects, drag or scroll to browse"></div>
+</main>
+<div class="dimg" aria-hidden="true"><img alt=""><video muted loop playsinline></video><canvas></canvas></div>
+<section class="dtext" aria-label="Project">
+  <button type="button" class="back"><svg viewBox="0 0 76 12" aria-hidden="true"><path d="M76 6H1.5M6.5 1 1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>Back</button>
+  <div class="ddesc">
+    <h2 id="dtitle"></h2>
+    <p>A strip of projects that bends with your speed: in when you push forward, out when you pull back. An endless image strip that curves like a soft lens as you drag it. Projects on a flexible strip: speed bends it, the cursor opens each poster.</p>
+    <p><a href="mailto:designersemail@gmail.com">Designersemail@gmail.com</a></p>
+  </div>
+</section>
+<div class="cursor" aria-hidden="true"><span class="cursor-fill"></span><span class="cursor-label">View project</span></div>
+<script>
+  // Your projects: an image (or a video) and a title. The list on the right is built from the titles.
+  window.BENT_RIBBON = {
+    items: [
+    { src: 'media/01.webp', title: 'Rumore Bianco' },
+    { src: 'media/02.webp', title: 'Piede di Mosca' },
+    { src: 'media/03.webp', title: 'Fuori Registro' },
+    { src: 'media/04.mp4', poster: 'media/04.jpg', title: 'Carta Straccia' },
+    { src: 'media/05.webp', title: 'Ottavo Grigio' },
+    { src: 'media/06.webp', title: 'Margine Vivo' },
+    { src: 'media/07.webp', title: 'Punto Cieco' },
+    { src: 'media/08.webp', title: 'Terza Bozza' },
+    { src: 'media/09.webp', title: 'Pixel Stanco' },
+    { src: 'media/10.webp', title: 'Abbondanza' },
+    { src: 'media/11.webp', title: 'Corpo Dodici' },
+    { src: 'media/12.webp', title: 'Senza Grazie' },
+    { src: 'media/13.webp', title: 'Sale Grosso' },
+    { src: 'media/14.webp', title: 'Archivio' },
+    { src: 'media/15.webp', title: 'Temporaneo' },
+    { src: 'media/16.webp', title: 'Forma Incerta' },
+    { src: 'media/17.webp', title: 'Soft Collision' },
+    { src: 'media/18.webp', title: 'Ghost Margin' },
+    { src: 'media/19.webp', title: 'Static Bloom' }
+    ],
+    // optional: settings: { cell: 4, contrast: 1, bright: .07, amount: .27, alpha: .49, bend: .16, sense: 2.2, stiff: 90, damp: 13, auto: .12, glide: 1.35 }
+  };
+</script>
+<script src="../src/bent-ribbon.js"></script>
+</body>
+</html>
