@@ -91,10 +91,11 @@ body.detail-shown .dtext>*{pointer-events:auto}
  .list{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
  .list ul{display:contents}
  .list li{line-height:1.6;opacity:.5}
-}
-@media (max-width:700px) and (orientation:portrait) and (max-height:700px){
- .list li{line-height:1.35}
  .list .dot{left:-10px;width:6px;height:6px}
  .nav{gap:24px;flex-wrap:wrap}
  .nav a.mail{margin-left:0}
+}
+/* short phones: a tighter list so it never touches the strip */
+@media (max-width:700px) and (orientation:portrait) and (max-height:700px){
+ .list li{line-height:1.35}
 }
