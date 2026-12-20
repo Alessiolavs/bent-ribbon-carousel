@@ -9,14 +9,15 @@
 </head>
 <body>
 <main class="page">
-  <p class="bg-name" aria-hidden="true">NAME</p>
-  <p class="brand">Your Name ©2027</p>
+  <p class="bg-name" aria-hidden="true" hidden>NAME</p>
+  <p class="brand">Your Name <span class="copy">©</span>2027</p>
   <div class="info">
     <div class="list" id="list"></div>
-    <div class="bio">
-      <p>I'm [Name], a graphic designer based in [city]. I work across visual identity, editorial and web, with a particular focus on typography and moving image. I start from the content, look for a clear rule, then try to break it in the right place.</p>
-      <p><a href="mailto:designersemail@gmail.com">Designersemail@gmail.com</a></p>
-    </div>
+    <nav class="nav" aria-label="Main">
+      <a href="#" class="on" id="projects" aria-current="page">Projects</a>
+      <a href="#" id="about">About</a>
+      <a href="mailto:designersemail@gmail.com" class="mail">Designersemail@gmail.com</a>
+    </nav>
   </div>
   <div class="ribbon" id="ribbon" tabindex="0" aria-label="Projects, drag or scroll to browse"></div>
 </main>
@@ -25,10 +26,13 @@
   <button type="button" class="back"><svg viewBox="0 0 76 12" aria-hidden="true"><path d="M76 6H1.5M6.5 1 1.5 6l5 5" fill="none" stroke="currentColor" stroke-width="1"/></svg>Back</button>
   <div class="ddesc">
     <h2 id="dtitle"></h2>
-    <p>A strip of projects that bends with your speed: in when you push forward, out when you pull back. An endless image strip that curves like a soft lens as you drag it. Projects on a flexible strip: speed bends it, the cursor opens each poster.</p>
+    <p id="dtext">A strip of projects that bends with your speed: in when you push forward, out when you pull back. An endless image strip that curves like a soft lens as you drag it. Projects on a flexible strip: speed bends it, the cursor opens each poster.</p>
     <p><a href="mailto:designersemail@gmail.com">Designersemail@gmail.com</a></p>
   </div>
 </section>
+<!-- "+" button bottom right: choose the ASCII version or the clean version -->
+<button type="button" class="plus" aria-label="Options" aria-expanded="false">+</button>
+<div class="opts" hidden><button type="button" data-a="1" aria-pressed="true">ASCII</button><button type="button" data-a="0" aria-pressed="false">No ASCII</button></div>
 <div class="cursor" aria-hidden="true"><span class="cursor-fill"></span><span class="cursor-label">View project</span></div>
 <script>
   // Your projects: an image (or a video) and a title. The list on the right is built from the titles.
@@ -54,6 +58,15 @@
     { src: 'media/18.webp', title: 'Ghost Margin' },
     { src: 'media/19.webp', title: 'Static Bloom' }
     ],
+    // About: the detail page opened by the "About" link (use your own portrait)
+    about: {
+      src: 'media/07.webp',
+      title: 'About',
+      text: "I'm [Name], a graphic designer based in [city]. I work across visual identity, editorial and web, with a particular focus on typography and moving image."
+    },
+    transition: 2,   // page transition: 1 Unroll, 2 Wave, 3 Resolution
+    ascii: true,     // start with the ASCII version (the "+" button switches it)
+    // optional: edge: { eIn: 0, eOut: 12, eDark: 1.5, eJit: .3, eBand: .27 }
     // optional: settings: { cell: 4, contrast: 1, bright: .07, amount: .27, alpha: .49, bend: .16, sense: 2.2, stiff: 90, damp: 13, auto: .12, glide: 1.35 }
   };
 </script>

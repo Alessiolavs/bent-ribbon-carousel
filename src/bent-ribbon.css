@@ -13,17 +13,21 @@ body{font:400 16px/normal "Heros",Arial,sans-serif;letter-spacing:-.05em;color:#
 .page{position:fixed;inset:0;container-type:size;overflow:hidden}
 .bg-name{position:absolute;left:-2.513cqw;top:-6.734cqw;margin:0;font-weight:700;font-size:31.575cqw;line-height:1.15;letter-spacing:-.18em;color:#000;opacity:.04;white-space:nowrap;pointer-events:none;user-select:none}
 .brand{position:absolute;left:max(16px,1.587cqw);top:max(16px,1.653cqw);margin:0;font-size:max(16px,1.058cqw)}
+/* © 1.3 × the text, lowered so its centre sits on the centre of the figures (Heros metrics) */
+.copy{display:inline-block;font-size:1.3em;line-height:0;transform:translateY(.062em);margin-left:5px;margin-right:1px}
 /* text never below 16 px: under 1512 px the columns keep their Figma size and the block moves left */
-.info{position:absolute;left:min(58.33%,calc(100% - max(606px,40.08cqw) - 24px));top:max(14px,1.455cqw);width:max(606px,40.08cqw);display:flex;flex-direction:column;gap:max(51px,3.373cqw);font-size:max(16px,1.058cqw)}
+.info{position:absolute;left:min(58.33%,calc(100% - max(606px,40.08cqw) - 24px));top:max(14px,1.455cqw);width:max(606px,40.08cqw);display:flex;flex-direction:column;gap:36px;font-size:max(16px,1.058cqw)}
 .list{position:relative;display:flex;line-height:1.4;gap:max(8px,.529cqw);margin:0;padding:0;list-style:none}
 .list ul{width:max(115px,7.606cqw);margin:0;padding:0;list-style:none}
 .list li{position:relative;cursor:default;opacity:.35;transition:color .2s,opacity .2s}
 .list li.on{color:var(--accent);opacity:1}
 .list .dot{position:absolute;left:max(-10px,-.661cqw);top:.58em;width:max(6px,.397cqw);height:max(6px,.397cqw);border-radius:2px;background:var(--accent);pointer-events:none;opacity:0;transition:transform .55s cubic-bezier(.22,.75,.2,1),opacity .2s}
 @media (prefers-reduced-motion:reduce){.list .dot{transition:opacity .2s}}
-.bio{width:max(307px,20.3cqw);display:flex;flex-direction:column;gap:max(6px,.397cqw)}
-.bio p{margin:0}
-.bio a{color:var(--accent);text-decoration:none}
+/* menu: Projects (active) · About · email */
+.nav{display:flex;align-items:baseline;gap:max(36px,2.38cqw);margin:0}
+.nav a{color:#7d7d7d;text-decoration:none;transition:color .2s}
+.nav a:hover,.nav a.on{color:#111}
+.nav a.mail{margin-left:max(9px,.6cqw)}
 
 /* strip: the canvas is taller than the strip to leave room for the outward curve */
 .ribbon{position:absolute;left:0;right:0;touch-action:pan-y;cursor:grab;outline:none}
@@ -37,15 +41,28 @@ body{font:400 16px/normal "Heros",Arial,sans-serif;letter-spacing:-.05em;color:#
 .cursor-label{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px;line-height:1;letter-spacing:-.01em;color:#111;opacity:0}
 @media (hover:hover) and (pointer:fine){.page,.ribbon,.ribbon.drag{cursor:none}}
 
+/* "+" button bottom right (grey like the name, 24 px): opens the choice ASCII / No ASCII */
+.plus{position:fixed;right:max(16px,1.587vw);bottom:max(10px,1vw);z-index:5;padding:4px 2px;border:0;background:none;font:400 24px/1 "Heros",Arial,sans-serif;color:#7d7d7d;cursor:pointer;transition:color .2s,transform .3s cubic-bezier(.45,0,.2,1)}
+.plus:hover,.plus.on{color:#111}
+.plus.on{transform:rotate(45deg)}
+.opts{position:fixed;right:calc(max(16px,1.587vw) + 32px);bottom:max(14px,calc(1vw + 4px));z-index:5;display:flex;gap:20px}
+.opts[hidden]{display:none}
+.opts button{padding:4px 0;border:0;background:none;font:inherit;font-size:16px;letter-spacing:-.05em;color:#7d7d7d;cursor:pointer;transition:color .2s}
+.opts button:hover,.opts button[aria-pressed="true"]{color:#111}
+@media (hover:hover) and (pointer:fine){.plus,.opts button{cursor:none}}
+
 /* tablet portrait: text top left, bigger strip in the lower half */
 @media (min-width:701px) and (max-width:1100px) and (orientation:portrait){
  .info{left:24px;right:24px;top:72px;width:auto;gap:40px;font-size:16px}
- .bio{width:min(420px,100%)}
 }
 
 /* project detail */
 .page>.brand,.page>.info,.ribbon{transition:opacity .35s linear}
 body.detail-open .page>.brand,body.detail-open .page>.info,body.detail-open .ribbon{opacity:0;pointer-events:none}
+/* the strip does not fade: it melts into characters inside the shader */
+body.detail-open .ribbon{opacity:1}
+/* canvas of the page transition */
+.fly{position:fixed;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;display:none}
 .dimg{position:fixed;z-index:2;overflow:hidden;background:#dadada;display:none}
 .dimg :is(img,video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .dimg canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
@@ -74,5 +91,6 @@ body.detail-shown .dtext>*{pointer-events:auto}
  .list ul{width:calc(50% - 8px)}
  .list ul:nth-child(n+3){display:none}
  .list .dot{left:-10px;width:6px;height:6px}
- .bio{width:auto}
+ .nav{gap:24px;flex-wrap:wrap}
+ .nav a.mail{margin-left:0}
 }
