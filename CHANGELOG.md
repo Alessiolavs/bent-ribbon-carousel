@@ -16,4 +16,4 @@
 
 ## 1.2.0 — 2026-12-20
 - ASCII characters now sit on the lightest parts of each photo, dark, at 20 % opacity.
-- List: click or tap a name to open its project; on phones every column is there and the list scrolls sideways.
+- List: click or tap a name to open its project; on phones the whole list shows in 2 columns.

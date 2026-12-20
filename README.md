@@ -7,7 +7,7 @@ An endless strip of projects that bends with your speed: **waist in** when you p
 - Drag, wheel, arrow keys, inertia and a slow autoplay.
 - The curve follows the speed through a soft spring.
 - ASCII overlay drawn from the image itself; works on videos too.
-- Hover a name in the list and its card scrolls to the centre; click or tap it to open the project (3 names per column, up to 15). On phones the list scrolls sideways.
+- Hover a name in the list and its card scrolls to the centre; click or tap it to open the project (3 names per column, up to 15). On phones the whole list shows in 2 columns.
 - Frayed edges: near the top and bottom edge the photo turns into characters; the dark parts reach further.
 - Animated page transition with characters and a bending mask: 1 Unroll, 2 Wave (default), 3 Resolution. Back or Esc plays it in reverse.
 - About page: the same detail view, opened from the **About** link with your portrait.
