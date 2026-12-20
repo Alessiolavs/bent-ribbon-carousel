@@ -2,12 +2,12 @@
 
 ![bent-ribbon-carousel](preview/bent-ribbon-carousel.jpg)
 
-An endless strip of projects that bends with your speed: **waist in** when you push forward, **waist out** when you pull back. Flat white ASCII characters sit on the darkest parts of each photo, and the top and bottom edges fray into characters. Click a card and an animated transition opens the detail view. A **+** button switches between the ASCII version and a clean version. No libraries: plain JavaScript, CSS, WebGL 2 and canvas.
+An endless strip of projects that bends with your speed: **waist in** when you push forward, **waist out** when you pull back. Flat dark ASCII characters (20 %) sit on the lightest parts of each photo, and the top and bottom edges fray into characters. Click a card and an animated transition opens the detail view. A **+** button switches between the ASCII version and a clean version. No libraries: plain JavaScript, CSS, WebGL 2 and canvas.
 
 - Drag, wheel, arrow keys, inertia and a slow autoplay.
 - The curve follows the speed through a soft spring.
 - ASCII overlay drawn from the image itself; works on videos too.
-- Hover a name in the list and its card scrolls to the centre (3 names per column, up to 15).
+- Hover a name in the list and its card scrolls to the centre; click or tap it to open the project (3 names per column, up to 15). On phones the list scrolls sideways.
 - Frayed edges: near the top and bottom edge the photo turns into characters; the dark parts reach further.
 - Animated page transition with characters and a bending mask: 1 Unroll, 2 Wave (default), 3 Resolution. Back or Esc plays it in reverse.
 - About page: the same detail view, opened from the **About** link with your portrait.
@@ -34,7 +34,7 @@ Serve the folder over http (WebGL refuses images opened as `file://`), for examp
     about: { src: 'media/portrait.webp', title: 'About', text: 'A short bio.' },   // optional
     transition: 2,   // 1 Unroll, 2 Wave, 3 Resolution
     ascii: true,     // start with the ASCII version
-    settings: { cell: 4, amount: .27, alpha: .49 },   // optional
+    settings: { cell: 4, amount: .27, alpha: .2 },   // optional
     edge: { eIn: 0, eOut: 12, eDark: 1.5, eJit: .3, eBand: .27 }   // optional
   };
 </script>
@@ -45,7 +45,7 @@ Serve the folder over http (WebGL refuses images opened as `file://`), for examp
 |---|---|
 | `cell` | ASCII character size in px |
 | `contrast` / `bright` | contrast and brightness used to pick characters |
-| `amount` | how much of the darkest area gets characters (0–1) |
+| `amount` | how much of the lightest area gets characters (0–1) |
 | `alpha` | opacity of the characters |
 | `bend` | curve strength (× strip height) |
 | `sense` | how quickly speed turns into curve |

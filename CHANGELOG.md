@@ -13,3 +13,7 @@
 - Menu Projects · About · email in place of the bio; About opens the detail view with a portrait (`about`).
 - "+" button bottom right to choose the ASCII version or the clean version (`ascii`).
 - Optical alignment of the © in the name; list–menu gap 36 px; background word hidden in the demo.
+
+## 1.2.0 — 2026-12-20
+- ASCII characters now sit on the lightest parts of each photo, dark, at 20 % opacity.
+- List: click or tap a name to open its project; on phones every column is there and the list scrolls sideways.

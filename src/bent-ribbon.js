@@ -3,7 +3,7 @@
  * MIT License. Please credit the creator in your legal pages with a link to https://alessiolavigna.com
  *
  * An endless image strip that bends with speed (forward: waist in, backward: waist out),
- * flat white ASCII characters on the darkest parts of each photo, edges that fray into characters,
+ * flat dark ASCII characters on the lightest parts of each photo, edges that fray into characters,
  * an animated page transition and a detail view. A "+" button switches between the ASCII version
  * and a clean version without characters. No libraries: WebGL 2 for the strip and the transition,
  * canvas 2D for the characters in the detail.
@@ -14,7 +14,7 @@
 (() => {
   // ---------- settings ----------
   const CFG = window.BENT_RIBBON || {};
-  const T = { cell: 4, contrast: 1, bright: .07, amount: .27, alpha: .49, bend: .16, sense: 2.2, stiff: 90, damp: 13, auto: .12, glide: 1.35, ...CFG.settings };
+  const T = { cell: 4, contrast: 1, bright: .07, amount: .27, alpha: .2, bend: .16, sense: 2.2, stiff: 90, damp: 13, auto: .12, glide: 1.35, ...CFG.settings };
   // edge: how the photo frays into characters past the top and bottom edge of the strip
   //   eIn: start, in characters inside the edge · eOut: end, in characters outside the edge
   //   eDark: how much further the dark parts reach · eJit: random grain · eBand: width of the character band
@@ -99,15 +99,15 @@
       vec2 texel = vec2(textureSize(cover, 0)) * coverRatio / size;
       vec3 cc = textureLod(cover, centre / size * coverRatio + .5, log2(max(texel.x, texel.y) * cell)).rgb;
       float lum = clamp((dot(cc, vec3(.299, .587, .114)) - .5) * contrast + .5 + bright, 0., 1.);
-      float gi = min(glyphs - 1., floor((1. - lum) * glyphs));   // dark = denser character
-      float zone = step(1. - amount, 1. - lum);                  // only the darkest parts
+      float gi = min(glyphs - 1., floor(lum * glyphs));          // light = denser character
+      float zone = step(1. - amount, lum);                       // only the lightest parts
       // mouse: near the pointer whole characters disappear, with a fixed random grain
       vec2 cs = vec2(box.x + box.y * .5 + centre.x, view.y * .5 + centre.y);
       float near = mouse.z * (1. - smoothstep(90., 230., length(cs - mouse.xy)));
       near = step(hash(id * 1.7 + seed * 13.), near);
       zone *= 1. - reveal;                                       // from the list: all fade together
       float a = textureLod(atlas, vec2((gi + inCell.x) / glyphs, inCell.y), glyphLod).a;
-      vec3 c = mix(photo, vec3(1.), step(.5, a) * alpha * (1. - near) * zone);   // flat white
+      vec3 c = mix(photo, vec3(0.), step(.5, a) * alpha * (1. - near) * zone);   // flat dark characters
       float m = 1.;
       if (edge > .5) {
         // frayed edge: near the edge the photo turns into characters in its own colours;
@@ -326,6 +326,14 @@
       glide = 0; target = (k + d) * cw - (W / 2 - cw / 2);
     };
     li.onpointerleave = () => { listHover = null; listLi = null; resumeAt = performance.now() + 1100; };
+    // tap or click on a name: its card scrolls to the centre and the project opens (phones have no hover)
+    li.onclick = () => {
+      if (openIdx != null || flying) return;
+      const i = Number(li.dataset.i), k0 = Math.round((position + W / 2 - cw / 2) / cw), cur = ((k0 % N) + N) % N;
+      let d = i - cur; if (d > N / 2) d -= N; if (d < -N / 2) d += N;
+      glide = 0; target = (k0 + d) * cw - (W / 2 - cw / 2); lastClick = null;
+      setTimeout(() => { if (openIdx == null && !flying) { position = target; openDetail(i, k0 + d); } }, reduced.matches ? 0 : 450);
+    };
   });
 
   // ---------- detail: the image flies from its card to the panel (760 ms) ----------
@@ -367,16 +375,16 @@
     const W2 = Math.round(rect.width * d), H2 = Math.round(rect.height * d);
     if (dcv.width !== W2 || dcv.height !== H2) { dcv.width = W2; dcv.height = H2; }
     dg.setTransform(d, 0, 0, d, 0, 0); dg.clearRect(0, 0, rect.width, rect.height);
-    dg.fillStyle = `rgba(255,255,255,${T.alpha})`;
+    dg.fillStyle = `rgba(0,0,0,${T.alpha})`;
     dg.font = `700 ${cell * .8}px ui-monospace, Menlo, Consolas, monospace`; dg.textAlign = 'center'; dg.textBaseline = 'middle';
     const n = RAMP.length;
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
       const p = (y * cols + x) * 4;
       let lum = (.299 * data[p] + .587 * data[p + 1] + .114 * data[p + 2]) / 255;
       lum = Math.min(1, Math.max(0, (lum - .5) * T.contrast + .5 + T.bright));
-      if (lum > T.amount) continue;
+      if (lum < 1 - T.amount) continue;   // only the lightest parts
       if (asciiShow < 1 && cellHash(x, y) >= asciiShow) continue;
-      const ch = RAMP[Math.min(n - 1, Math.floor((1 - lum) * n))];
+      const ch = RAMP[Math.min(n - 1, Math.floor(lum * n))];
       if (ch === ' ' || dNear(x * cell + cell / 2, y * cell + cell / 2, x, y)) continue;
       dg.fillText(ch, x * cell + cell / 2, y * cell + cell * .55);
     }
@@ -452,7 +460,7 @@
         float edgeN = clamp(e / (.5 * min(img.z, img.w)), 0., 1.);
         float scr = step(.55 * hash(id * 5.1 + seed) + .45 * (1. - edgeN), scramble);
         float rnd = 1. + floor(hash(id + tick * 1.37) * (glyphs - 1.));
-        float gi = mix(min(glyphs - 1., floor((1. - lum) * glyphs)), rnd, scr);
+        float gi = mix(min(glyphs - 1., floor(lum * glyphs)), rnd, scr);
         float gm = mix(min(glyphs - 1., floor((1. - lum) * (glyphs - 1.)) + 1.), rnd, scr);
         float b = wi + wo < .5 ? 0. : clamp((wi - e) / (wi + wo), 0., 1.);
         if (mode == 2 && inImg < .5) {
@@ -463,7 +471,7 @@
         }
         // light overlay on the dark parts, as on the strip
         float gch = gi < .5 ? 0. : glyph(gi, inC, glyphLod);
-        vec3 c = mix(photo, vec3(1.), gch * alpha * step(lum, amount) * ov);
+        vec3 c = mix(photo, vec3(0.), gch * alpha * step(1. - amount, lum) * ov);
         float base = 1.;
         if (mode == 3 && photoMix < 1.) {
           // resolution: the photo is made of big characters in its own colours that shrink

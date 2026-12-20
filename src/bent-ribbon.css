@@ -87,9 +87,11 @@ body.detail-shown .dtext>*{pointer-events:auto}
  .bg-name{font-size:42vw;top:-8vw}
  .brand{left:16px;top:16px;font-size:16px}
  .info{left:16px;right:16px;top:52px;width:auto;gap:24px;font-size:16px}
- .list{gap:16px}
- .list ul{width:calc(50% - 8px)}
- .list ul:nth-child(n+3){display:none}
+ /* list: every column, scrolls sideways; the third column peeks in to show that it scrolls */
+ .list{gap:16px;margin:0 -16px;padding:0 16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .list::-webkit-scrollbar{display:none}
+ .list ul{flex:none;width:42%;scroll-snap-align:start}
+ .list li{line-height:1.75;opacity:.5}
  .list .dot{left:-10px;width:6px;height:6px}
  .nav{gap:24px;flex-wrap:wrap}
  .nav a.mail{margin-left:0}
